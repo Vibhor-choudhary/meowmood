@@ -96,6 +96,13 @@ FRONT_END_DIR = str(BASE_DIR / 'front_end')
 
 app.config["SECRET_KEY"] = "your_secret_key_here_change_in_production"
 
+# Enable session cookie cross-site embedding for Hugging Face Spaces iframe compatibility
+if os.getenv("SPACE_ID"):
+    app.config.update(
+        SESSION_COOKIE_SAMESITE="None",
+        SESSION_COOKIE_SECURE=True
+    )
+
 # Database (SQLite)
 DB_PATH = BASE_DIR / "database" / "cat_emotion.db"
 app.config["SQLALCHEMY_DATABASE_URI"] = f"sqlite:///{DB_PATH}"
