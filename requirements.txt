@@ -17,3 +17,4 @@ torch
 torchvision
 werkzeug
 gunicorn
+huggingface_hub

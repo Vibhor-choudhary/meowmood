@@ -7,110 +7,919 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=DM+Serif+Display&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#1A1614;--bg2:#0F0D0B;--bg3:#221e1b;--text:#FFF8EB;--muted:rgba(255,248,235,0.45);--acc:#E8976A;--border:rgba(255,248,235,0.08)}
-*{margin:0;padding:0;box-sizing:border-box}
-html,body{height:100%;background:var(--bg);color:var(--text);font-family:'DM Sans',system-ui,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
-a{text-decoration:none;color:inherit}button{font-family:'DM Sans',system-ui,sans-serif;cursor:pointer}
-::-webkit-scrollbar{width:3px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:rgba(255,248,235,0.1);border-radius:2px}
-.app{display:flex;height:100vh;overflow:hidden}
-.sb{width:72px;background:var(--bg2);border-right:1px solid var(--border);display:flex;flex-direction:column;align-items:center;padding:12px 0;flex-shrink:0;overflow:hidden;transition:width .3s cubic-bezier(.4,0,.2,1)}
-.sb.open{width:200px;align-items:stretch;padding:12px 8px}
-.sb-top{display:flex;align-items:center;gap:9px;padding-bottom:12px;border-bottom:1px solid rgba(255,248,235,0.07);margin-bottom:8px;width:100%;justify-content:center}
-.sb.open .sb-top{justify-content:flex-start;padding:0 4px 12px}
-.sb-paw{width:32px;height:32px;flex-shrink:0;background:rgba(244,200,66,0.15);border:1px solid rgba(244,200,66,0.25);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;cursor:pointer;transition:background .2s}
-.sb-paw:hover{background:rgba(244,200,66,0.28)}
-.sb-brand{font-family:'DM Serif Display',serif;font-size:14px;white-space:nowrap;opacity:0;max-width:0;overflow:hidden;transition:max-width .25s cubic-bezier(.4,0,.2,1), opacity .15s}
-.sb.open .sb-brand{opacity:1;max-width:160px}
-.sb-nav{display:flex;flex-direction:column;gap:2px;width:100%;flex:1}
-.sb-item{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:10px 4px 8px;border-radius:10px;border:none;background:transparent;color:rgba(255,248,235,0.45);width:100%;cursor:pointer;transition:background .2s,color .2s}
-.sb.open .sb-item{flex-direction:row;justify-content:flex-start;padding:9px 10px;gap:10px}
-.sb-item:hover{background:rgba(255,255,255,0.05);color:rgba(255,248,235,0.8)}
-.sb-item.active{background:rgba(232,151,106,0.14);color:var(--acc)}
-.sb-item svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
-.sb-lbl{font-size:9px;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
-.sb.open .sb-lbl{font-size:12px;text-transform:none;letter-spacing:0}
-.sb-bottom{margin-top:auto;width:100%}
-.sb-out{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:10px 4px 8px;border-radius:10px;border:none;background:transparent;color:rgba(224,90,90,0.5);width:100%;cursor:pointer;transition:background .2s,color .2s}
-.sb.open .sb-out{flex-direction:row;justify-content:flex-start;padding:9px 10px;gap:10px}
-.sb-out:hover{background:rgba(224,90,90,0.08);color:#e05a5a}
-.sb-out svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
-.main{flex:1;display:flex;flex-direction:column;min-width:0;overflow:hidden}
-.topbar{height:52px;flex-shrink:0;border-bottom:1px solid var(--border);padding:0 22px;display:flex;align-items:center;justify-content:space-between}
-.tb-l{display:flex;align-items:baseline;gap:10px}
-.tb-title{font-family:'DM Serif Display',serif;font-size:17px;font-weight:400}
-.tb-sub{font-size:11px;color:var(--muted)}
-.tb-r{display:flex;align-items:center;gap:10px}
-.uc{display:flex;align-items:center;gap:7px}.ua{width:26px;height:26px;border-radius:50%;background:rgba(232,151,106,0.18);border:1px solid rgba(232,151,106,0.28);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:500;color:var(--acc)}.un{font-size:11px;color:var(--muted)}
-.content{flex:1;overflow-y:auto;padding:16px 22px;display:flex;flex-direction:column;gap:14px}
-.back-link{font-size:11px;color:rgba(255,248,235,0.35);display:inline-flex;align-items:center;gap:4px}
-.back-link:hover{color:var(--acc)}
-.filter-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.filter-lbl{font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-right:2px}
-.fpill{padding:5px 12px;border-radius:20px;border:1px solid var(--border);background:rgba(255,255,255,0.03);color:var(--muted);font-size:11px;cursor:pointer;transition:all .2s}
-.fpill:hover{border-color:rgba(232,151,106,0.3);color:rgba(255,248,235,0.7)}
-.fpill.active{background:rgba(232,151,106,0.14);color:var(--acc);border-color:rgba(232,151,106,0.3)}
-.mini-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.msc{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:10px 14px;display:flex;align-items:center;gap:10px}
-.msc-n{font-family:'DM Serif Display',serif;font-size:20px;line-height:1}
-.msc-l{font-size:10px;color:var(--muted);margin-top:2px}
-.table-wrap{background:var(--bg3);border:1px solid var(--border);border-radius:12px;overflow:hidden}
-.t-head{display:grid;grid-template-columns:36px 70px 1fr 1fr 80px 100px;gap:0;padding:10px 16px;border-bottom:1px solid var(--border)}
-.th{font-size:9px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
-.t-body{display:flex;flex-direction:column}
-.trow{display:grid;grid-template-columns:36px 70px 1fr 1fr 80px 100px;gap:0;padding:9px 16px;border-bottom:1px solid rgba(255,248,235,0.04);align-items:center;transition:background .15s}
-.trow:hover{background:rgba(255,255,255,0.02)}
-.trow:last-child{border-bottom:none}
-.td-n{font-size:11px;color:rgba(255,248,235,.25)}
-.td-type{padding:2px 7px;border-radius:4px;background:rgba(255,248,235,.04);color:rgba(255,248,235,.35);font-size:10px;letter-spacing:.04em;width:fit-content}
-.td-file{font-size:11px;color:rgba(255,248,235,.4);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.td-em{font-size:12px;font-weight:400}
-.td-conf{font-size:11px;padding:2px 8px;border-radius:4px;font-weight:500;width:fit-content}
-.td-date{font-size:11px;color:rgba(255,248,235,.3)}
-.empty-state{display:none;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:40px;text-align:center}
-.empty-state.show{display:flex}
-.empty-state .em{font-size:28px}
-.empty-state p{font-size:11px;color:rgba(255,248,235,.25)}
+:root {
+  --bg: #0C0A09;
+  --bg2: #14110F;
+  --bg3: #1C1816;
+  --text: #FFF8EB;
+  --muted: rgba(255, 248, 235, 0.4);
+  --acc: #E8976A;
+  --border: rgba(255, 248, 235, 0.05);
+  --radius-panel: 14px;
+  --radius-card: 28px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+  cursor: pointer;
+  outline: none;
+}
+
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 248, 235, 0.08);
+  border-radius: 4px;
+}
+
+.app {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+  position: relative;
+}
+
+/* SIDEBAR REDESIGN */
+.sb {
+  width: 72px;
+  background: #0C0A09;
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px 0;
+  flex-shrink: 0;
+  overflow: hidden;
+  transition: width .3s cubic-bezier(.4, 0, .2, 1);
+  z-index: 10;
+}
+.sb.open {
+  width: 240px;
+  align-items: stretch;
+  padding: 16px 12px;
+}
+
+.sb-top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(255, 248, 235, 0.04);
+  margin-bottom: 12px;
+  width: 100%;
+  gap: 8px;
+}
+.sb.open .sb-top {
+  align-items: stretch;
+  padding: 0 0 16px;
+}
+
+.sb-logo-link {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  background: rgba(232, 151, 106, 0.08);
+  border: 1px solid rgba(232, 151, 106, 0.2);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  transition: background .2s, border-color .2s;
+  align-self: center;
+  position: relative;
+}
+.sb-logo-link:hover {
+  background: rgba(232, 151, 106, 0.15);
+  border-color: rgba(232, 151, 106, 0.4);
+}
+
+.sb-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  opacity: 0;
+  max-width: 0;
+  overflow: hidden;
+  transition: max-width .25s cubic-bezier(.4,0,.2,1), opacity .15s;
+}
+.sb.open .sb-brand {
+  opacity: 1;
+  max-width: 180px;
+  padding-left: 6px;
+}
+.sb-brand-name {
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--text);
+  letter-spacing: 0.02em;
+}
+.sb-brand-sub {
+  font-size: 7px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.sb-toggle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  width: 100%;
+  padding: 6px 4px 5px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: rgba(255, 248, 235, 0.35);
+  cursor: pointer;
+  transition: background .2s, color .2s;
+}
+.sb.open .sb-toggle {
+  flex-direction: row;
+  justify-content: flex-start;
+  padding: 6px 10px;
+  gap: 8px;
+}
+.sb-toggle:hover {
+  background: rgba(255, 255, 255, 0.03);
+  color: rgba(255, 248, 235, 0.7);
+}
+.sb-toggle svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+.sb-toggle-lbl {
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  white-space: nowrap;
+}
+.sb.open .sb-toggle-lbl {
+  font-size: 11px;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.sb-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  width: 100%;
+  flex: 1;
+}
+.sb-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 10px 4px 8px;
+  border-radius: 10px;
+  border: none;
+  background: transparent;
+  color: rgba(255, 248, 235, 0.45);
+  width: 100%;
+  cursor: pointer;
+  transition: background .2s, color .2s;
+}
+.sb.open .sb-item {
+  flex-direction: row;
+  justify-content: flex-start;
+  padding: 10px 14px;
+  gap: 12px;
+}
+.sb-item:hover {
+  background: rgba(255, 255, 255, 0.03);
+  color: rgba(255, 248, 235, 0.8);
+}
+.sb-item.active {
+  background: var(--acc);
+  color: #0C0A09 !important;
+  font-weight: 500;
+}
+.sb-item svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+.sb-lbl {
+  display: none;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  white-space: nowrap;
+}
+.sb.open .sb-lbl {
+  display: inline;
+  font-size: 12px;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+/* Collapsed circular button shapes */
+.sb:not(.open) .sb-item {
+  height: 40px;
+  width: 40px;
+  border-radius: 50%;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 6px auto;
+}
+.sb:not(.open) .sb-out {
+  height: 40px;
+  width: 40px;
+  border-radius: 50%;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 6px auto;
+}
+
+.sb-bottom {
+  margin-top: auto;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* User Profile Glass Component */
+.sb-profile-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  background: rgba(255, 248, 235, 0.02);
+  border: 1px solid rgba(255, 248, 235, 0.05);
+  border-radius: 12px;
+  margin: 10px 8px;
+  transition: all 0.3s;
+  overflow: hidden;
+}
+.sb-profile-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(232, 151, 106, 0.15);
+  border: 1px solid rgba(232, 151, 106, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--acc);
+  flex-shrink: 0;
+}
+.sb-profile-info {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  opacity: 0;
+  max-width: 0;
+  transition: max-width .25s cubic-bezier(.4, 0, .2, 1), opacity .15s;
+}
+.sb.open .sb-profile-info {
+  opacity: 1;
+  max-width: 120px;
+}
+.sb-profile-name {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.sb-profile-status {
+  font-size: 8px;
+  letter-spacing: 0.05em;
+  color: var(--acc);
+  font-weight: 600;
+  white-space: nowrap;
+  margin-top: 1px;
+}
+
+.sb:not(.open) .sb-profile-card {
+  justify-content: center;
+  border: none;
+  background: transparent;
+  margin: 10px 0;
+}
+
+.sb-out {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 10px 4px 8px;
+  border-radius: 10px;
+  border: none;
+  background: transparent;
+  color: rgba(224, 90, 90, 0.5);
+  width: 100%;
+  cursor: pointer;
+  transition: background .2s, color .2s;
+}
+.sb.open .sb-out {
+  flex-direction: row;
+  justify-content: flex-start;
+  padding: 10px 14px;
+  gap: 12px;
+}
+.sb-out:hover {
+  background: rgba(224, 90, 90, 0.08);
+  color: #e05a5a;
+}
+.sb-out svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+/* MAIN COLUMN & TOPBAR */
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.topbar {
+  height: 56px;
+  flex-shrink: 0;
+  border-bottom: 1px solid var(--border);
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.tb-l {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.tb-title {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  font-weight: 550;
+}
+.tb-sub {
+  font-size: 12px;
+  color: var(--text);
+}
+
+.tb-r {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.search-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 248, 235, 0.02);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 6px 14px;
+  width: 180px;
+  transition: border-color 0.2s;
+}
+.search-wrap svg {
+  color: var(--muted);
+  flex-shrink: 0;
+}
+.search-input {
+  background: transparent;
+  border: none;
+  color: var(--text);
+  font-size: 11px;
+  outline: none;
+  width: 100%;
+}
+
+.uc {
+  display: flex;
+  align-items: center;
+}
+.ua {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgba(232, 151, 106, 0.18);
+  border: 1px solid rgba(232, 151, 106, 0.28);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--acc);
+}
+
+.content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.back-link {
+  font-size: 11px;
+  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: color 0.2s;
+}
+.back-link:hover {
+  color: var(--acc);
+}
+
+/* PREMIUM FILTER PILLS */
+.filter-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 8px 16px;
+  background: rgba(255, 248, 235, 0.015);
+  border: 1px solid rgba(255, 248, 235, 0.04);
+  border-radius: 30px;
+  width: fit-content;
+  backdrop-filter: blur(10px);
+}
+.filter-lbl {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--muted);
+  margin-right: 6px;
+  font-weight: 600;
+}
+.fpill {
+  padding: 6px 14px;
+  border-radius: 20px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.fpill:hover {
+  color: var(--text);
+  background: rgba(255, 248, 235, 0.03);
+}
+.fpill.active {
+  background: rgba(232, 151, 106, 0.08);
+  color: var(--acc);
+  border: 1px solid rgba(232, 151, 106, 0.25);
+  box-shadow: 0 4px 12px rgba(232, 151, 106, 0.08);
+}
+
+.mini-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  gap: 12px;
+}
+.msc {
+  background: rgba(255, 248, 235, 0.015);
+  border: 1px solid rgba(255, 248, 235, 0.04);
+  border-radius: var(--radius-panel);
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  backdrop-filter: blur(10px);
+}
+.msc-n {
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-size: 24px;
+  line-height: 1;
+  color: var(--text);
+}
+.msc-l {
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  margin-top: 3px;
+  font-weight: 500;
+}
+
+/* PREMIUM OBSIDIAN GLASS LOG ROW PANELS */
+.table-wrap {
+  background: transparent;
+  border: none;
+  overflow: visible;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.t-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.trow-container {
+  background: rgba(255, 248, 235, 0.015);
+  backdrop-filter: blur(12px) saturate(1.2);
+  -webkit-backdrop-filter: blur(12px) saturate(1.2);
+  border: 1px solid rgba(255, 248, 235, 0.04);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+.trow-container:hover {
+  background: rgba(255, 248, 235, 0.03);
+  border-color: rgba(255, 248, 235, 0.08);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+}
+.trow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.trow-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.trow-index {
+  font-family: monospace;
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(255, 248, 235, 0.25);
+  letter-spacing: 0.05em;
+}
+.trow-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 248, 235, 0.03);
+  border: 1px solid rgba(255, 248, 235, 0.06);
+  color: var(--acc);
+}
+.trow-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  min-width: 150px;
+}
+.trow-filename {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 250px;
+}
+.trow-timestamp {
+  font-size: 11px;
+  color: var(--muted);
+}
+.trow-badge-wrap {
+  display: flex;
+  align-items: center;
+}
+.trow-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+}
+.trow-confidence {
+  font-size: 12px;
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: 12px;
+  background: rgba(255, 248, 235, 0.02);
+  border: 1px solid rgba(255, 248, 235, 0.04);
+}
+.trow-action {
+  display: flex;
+  align-items: center;
+}
+.trow-toggle-btn {
+  background: rgba(232, 151, 106, 0.08);
+  border: 1px solid rgba(232, 151, 106, 0.2);
+  color: var(--acc);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.2s;
+  outline: none;
+}
+.trow-toggle-btn:hover {
+  background: rgba(232, 151, 106, 0.15);
+  border-color: rgba(232, 151, 106, 0.4);
+  transform: scale(1.02);
+}
+
+/* PREMIUM INSIGHTS DRAWER & PODS */
+.report-drawer {
+  padding: 24px;
+  background: rgba(12, 10, 9, 0.45);
+  border-top: 1px solid rgba(255, 248, 235, 0.05);
+}
+.synthesis-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.synthesis-ico {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(232, 151, 106, 0.08);
+  border: 1px solid rgba(232, 151, 106, 0.15);
+  color: var(--acc);
+}
+.synthesis-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: 0.02em;
+}
+.synthesis-sub {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.synthesis-pods {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+@media (max-width: 768px) {
+  .synthesis-pods {
+    grid-template-columns: 1fr;
+  }
+}
+.pod {
+  background: rgba(255, 248, 235, 0.015);
+  border: 1px solid rgba(255, 248, 235, 0.04);
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.pod-hdr {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.pod-ico {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(255, 248, 235, 0.03);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--acc);
+}
+.pod-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+.pod-text {
+  font-size: 12px;
+  line-height: 1.6;
+  color: rgba(255, 248, 235, 0.75);
+}
+.pod-text strong {
+  color: var(--acc);
+  font-weight: 500;
+}
+
+.empty-state {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 40px;
+  text-align: center;
+}
+.empty-state.show {
+  display: flex;
+}
+.empty-state .em {
+  font-size: 28px;
+}
+.empty-state p {
+  font-size: 11.5px;
+  color: var(--muted);
+}
+@keyframes pulse {
+  0%, 100% { opacity: .3 }
+  50% { opacity: .7 }
+}
+
+@media (max-width: 640px) {
+  .trow {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 16px;
+    gap: 12px;
+  }
+  .trow-meta {
+    width: 100%;
+  }
+  .trow-badge-wrap, .trow-conf-wrap, .trow-action {
+    width: 100%;
+    display: flex;
+    justify-content: flex-start;
+  }
+}
 </style>
 </head>
 <body>
 <div class="app">
 <aside class="sb" id="sb">
-  <div class="sb-top"><div class="sb-paw" onclick="toggleSb()">🐾</div><span class="sb-brand">MeowMood</span></div>
+  <div class="sb-top">
+    <a href="./index.html" class="sb-logo-link" title="Back to landing page">🐾</a>
+    <div class="sb-brand">
+      <div class="sb-brand-name">MeowMood</div>
+      <div class="sb-brand-sub">ATMOSPHERIC INTELLIGENCE</div>
+    </div>
+    <button class="sb-toggle" id="sb-toggle-btn" onclick="toggleSb()">
+      <svg id="tog-icon" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      <span class="sb-toggle-lbl" id="tog-lbl">Menu</span>
+    </button>
+  </div>
   <nav class="sb-nav">
-    <a href="./dashboard.html" class="sb-item"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="22" y2="22"/></svg><span class="sb-lbl">Analyse</span></a>
-    <button class="sb-item active" onclick="toggleSb()"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg><span class="sb-lbl">History</span></button>
-    <a href="./metrics.html" class="sb-item"><svg viewBox="0 0 24 24"><rect x="3" y="14" width="4" height="7"/><rect x="10" y="9" width="4" height="12"/><rect x="17" y="4" width="4" height="17"/></svg><span class="sb-lbl">Metrics</span></a>
-    <a href="./profile.html" class="sb-item"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg><span class="sb-lbl">Profile</span></a>
+    <a href="./dashboard.html" class="sb-item">
+      <svg viewBox="0 0 24 24"><rect x="2" y="2" width="9" height="9" rx="2"/><rect x="13" y="2" width="9" height="9" rx="2"/><rect x="2" y="13" width="9" height="9" rx="2"/><rect x="13" y="13" width="9" height="9" rx="2"/></svg>
+      <span class="sb-lbl">Mood Tracker</span>
+    </a>
+    <a href="./metrics.html" class="sb-item">
+      <svg viewBox="0 0 24 24"><rect x="3" y="14" width="4" height="7"/><rect x="10" y="9" width="4" height="12"/><rect x="17" y="4" width="4" height="17"/></svg>
+      <span class="sb-lbl">Activity</span>
+    </a>
+    <a href="./history.html" class="sb-item active">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+      <span class="sb-lbl">Gallery</span>
+    </a>
+    <a href="./profile.html" class="sb-item">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      <span class="sb-lbl">Settings</span>
+    </a>
   </nav>
-  <div class="sb-bottom"><a href="./login.html" class="sb-out"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg><span class="sb-lbl">Logout</span></a></div>
+  <div class="sb-bottom">
+    <div class="sb-profile-card">
+      <div class="sb-profile-avatar">🐾</div>
+      <div class="sb-profile-info">
+        <div class="sb-profile-name un">Cat Lover</div>
+        <div class="sb-profile-status">PREMIUM HUB</div>
+      </div>
+    </div>
+    <a href="/logout" class="sb-out">
+      <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      <span class="sb-lbl">Sign Out System</span>
+    </a>
+  </div>
 </aside>
 <div class="main">
   <header class="topbar">
-    <div class="tb-l"><span class="tb-title">Your history</span><span class="tb-sub">Every prediction your cat has had.</span></div>
-    <div class="tb-r"><div class="uc"><div class="ua">CL</div><span class="un">Cat Lover</span></div></div>
+    <div class="tb-l">
+      <span class="tb-title">Telemetry Stream</span>
+      <span class="tb-sub">Real-time feline behavioral data. Decoded by AI, visualized for you.</span>
+    </div>
+    <div class="tb-r">
+      <div class="search-wrap">
+        <svg viewBox="0 0 24 24" width="12" height="12" stroke="currentColor" fill="none" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" placeholder="Search insights..." class="search-input" readonly>
+      </div>
+      <div class="uc"><div class="ua">CL</div></div>
+    </div>
   </header>
   <div class="content">
-    <a href="./dashboard.html" class="back-link">← Back to dashboard</a>
+    <a href="./dashboard.html" class="back-link">← Back to mood tracker</a>
     <div class="filter-row">
       <span class="filter-lbl">Filter by</span>
-      <button class="fpill active" data-filter="all">All</button>
-      <button class="fpill" data-filter="happy">Happy</button>
-      <button class="fpill" data-filter="sad">Sad</button>
-      <button class="fpill" data-filter="angry">Angry</button>
-      <button class="fpill" data-filter="scared">Scared</button>
-      <button class="fpill" data-filter="surprised">Surprised</button>
-      <button class="fpill" data-filter="other">Other</button>
-      <button class="fpill" data-filter="IMAGE">Image</button>
-      <button class="fpill" data-filter="AUDIO">Audio</button>
+      <button class="fpill active" data-filter="all">All Moods</button>
+      <button class="fpill" data-filter="scared">Anxiety</button>
+      <button class="fpill" data-filter="happy">Playful</button>
+      <button class="fpill" data-filter="other">Relaxed</button>
+      <button class="fpill" data-filter="IMAGE">IMAGE</button>
+      <button class="fpill" data-filter="AUDIO">AUDIO</button>
     </div>
     <div class="mini-stats">
-      <div class="msc"><div><div class="msc-n">24</div><div class="msc-l">Total analyses</div></div></div>
-      <div class="msc"><div><div class="msc-n">18</div><div class="msc-l">Images</div></div></div>
-      <div class="msc"><div><div class="msc-n">6</div><div class="msc-l">Audio clips</div></div></div>
+      <div class="msc">
+        <div>
+          <div class="msc-n">-</div>
+          <div class="msc-l">Total analyses</div>
+        </div>
+      </div>
+      <div class="msc">
+        <div>
+          <div class="msc-n">-</div>
+          <div class="msc-l">Images</div>
+        </div>
+      </div>
+      <div class="msc">
+        <div>
+          <div class="msc-n">-</div>
+          <div class="msc-l">Audio clips</div>
+        </div>
+      </div>
     </div>
     <div class="table-wrap">
-      <div class="t-head"><div class="th">#</div><div class="th">Type</div><div class="th">File</div><div class="th">Emotion</div><div class="th">Confidence</div><div class="th">Date</div></div>
-      <div class="t-body" id="tbody"></div>
+      
+      <!-- Loading Skeleton -->
+      <div id="history-loading" style="display: flex; flex-direction: column; gap: 16px;">
+        <div style="height: 72px; background: rgba(255,248,235,0.02); border: 1px solid rgba(255,248,235,0.04); width: 100%; border-radius: 16px; animation: pulse 1.5s infinite;"></div>
+        <div style="height: 72px; background: rgba(255,248,235,0.02); border: 1px solid rgba(255,248,235,0.04); width: 100%; border-radius: 16px; animation: pulse 1.5s infinite; animation-delay: 0.2s;"></div>
+        <div style="height: 72px; background: rgba(255,248,235,0.02); border: 1px solid rgba(255,248,235,0.04); width: 100%; border-radius: 16px; animation: pulse 1.5s infinite; animation-delay: 0.4s;"></div>
+      </div>
+      
+      <!-- Error State -->
+      <div id="history-error" style="display: none; padding: 24px; text-align: center; color: #e05a5a; font-size: 12px;">
+        ⚠️ Failed to load prediction history. Please check your network connection or try again later.
+      </div>
+      
+      <div class="t-body" id="tbody" style="display: none;"></div>
       <div class="empty-state" id="empty"><div class="em">🐱</div><p>No predictions match this filter.</p></div>
     </div>
   </div>
@@ -123,19 +932,36 @@ let rows=[];
 let activeFilter='all';
 
 async function init() {
+  const loading = document.getElementById('history-loading');
+  const error = document.getElementById('history-error');
+  const tbody = document.getElementById('tbody');
+  
   try {
+    if (loading) loading.style.display = 'flex';
+    if (error) error.style.display = 'none';
+    if (tbody) tbody.style.display = 'none';
+    
     const uRes = await fetch('/api/user', {credentials: 'include'});
     if (uRes.status === 401) { window.location.href = './login.html'; return; }
     const user = await uRes.json();
     const initials = user.name.split(' ').map(n=>n[0]).join('').toUpperCase();
-    document.querySelector('.ua').textContent = initials;
-    document.querySelector('.un').textContent = user.name;
+    document.querySelectorAll('.ua').forEach(el=>el.textContent = initials);
+    document.querySelectorAll('.un').forEach(el=>el.textContent = user.name);
 
     const hRes = await fetch('/api/history', {credentials: 'include'});
+    if (!hRes.ok) throw new Error('Failed to fetch history');
     rows = await hRes.json();
+    
+    if (loading) loading.style.display = 'none';
+    if (tbody) tbody.style.display = 'flex';
+    
     render();
     updateMiniStats();
-  } catch (err) { console.error(err); }
+  } catch (err) {
+    console.error(err);
+    if (loading) loading.style.display = 'none';
+    if (error) error.style.display = 'block';
+  }
 }
 
 function updateMiniStats() {
@@ -147,7 +973,45 @@ function updateMiniStats() {
     }
 }
 
-function toggleSb(){document.getElementById('sb').classList.toggle('open')}
+function toggleSb(){const sb=document.getElementById('sb');sb.classList.toggle('open');const open=sb.classList.contains('open');document.getElementById('tog-icon').innerHTML=open?'<polyline points="15 18 9 12 15 6"/>':'<line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>';document.getElementById('tog-lbl').textContent=open?'Close':'Menu';}
+
+function toggleReport(index) {
+  const el = document.getElementById(`report-${index}`);
+  const toggleBtn = document.getElementById(`toggle-btn-${index}`);
+  if (el) {
+    if (el.style.display === 'none') {
+      el.style.display = 'block';
+      if (toggleBtn) toggleBtn.textContent = '▲ Hide Insights';
+    } else {
+      el.style.display = 'none';
+      if (toggleBtn) toggleBtn.textContent = '▼ Show Insights';
+    }
+  }
+}
+
+function parseAiReport(report) {
+  let means = "", why = "", todo = "";
+  if (!report) return { means, why, todo };
+  const lines = report.split('\n');
+  lines.forEach(line => {
+    const clean = line.trim();
+    if (clean.startsWith('---') || !clean) return;
+    const labelMatchMeans = clean.match(/^\**What it means:\**(.*)/i);
+    const labelMatchWhy = clean.match(/^\**Why it's happening:\**(.*)/i);
+    const labelMatchTodo = clean.match(/^\**What to do:\**(.*)/i);
+    if (labelMatchMeans) means = labelMatchMeans[1].trim();
+    else if (labelMatchWhy) why = labelMatchWhy[1].trim();
+    else if (labelMatchTodo) todo = labelMatchTodo[1].trim();
+  });
+  if (!means && !why && !todo) {
+    const parts = report.replace(/---/g, '').split('\n').map(p => p.trim()).filter(p => p && !p.match(/^\**What/i));
+    means = parts[0] || "";
+    why = parts[1] || "";
+    todo = parts[2] || "";
+  }
+  const formatBold = (str) => str.replace(/\*\*(.*?)\*\*/g, '<strong style="color:var(--acc); font-weight:500;">$1</strong>');
+  return { means: formatBold(means), why: formatBold(why), todo: formatBold(todo) };
+}
 
 function render(){
   const tbody=document.getElementById('tbody');tbody.innerHTML='';
@@ -165,16 +1029,100 @@ function render(){
     const emotionKey = r.emotion.toLowerCase();
     const color=C[emotionKey] || C.other;
     const displayName = EM[emotionKey] || (r.emotion + ' 🤔');
-    const tr=document.createElement('div');tr.className='trow';
-    tr.innerHTML=`
-      <div class="td-n">${i+1}</div>
-      <div><span class="td-type">${r.file_type.toUpperCase()}</span></div>
-      <div class="td-file">${r.filename}</div>
-      <div class="td-em" style="color:${color}">${displayName}</div>
-      <div><span class="td-conf" style="background:${color}1f;color:${color}">${r.confidence}%</span></div>
-      <div class="td-date">${r.timestamp}</div>
+    const hasReport = !!r.ai_report;
+    const container = document.createElement('div');
+    container.className = 'trow-container';
+    
+    const zeroPaddedIndex = `#${String(i + 1).padStart(2, '0')}`;
+    const microphoneSvg = `
+      <svg class="media-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+        <path d="M19 10v1a7 7 0 0 1-14 0v-1"/>
+        <line x1="12" x2="12" y1="19" y2="22"/>
+      </svg>`;
+    const cameraSvg = `
+      <svg class="media-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+        <circle cx="12" cy="13" r="4"/>
+      </svg>`;
+    const mediaIcon = r.file_type.toLowerCase() === 'audio' ? microphoneSvg : cameraSvg;
+
+    let parsed = { means: 'N/A', why: 'N/A', todo: 'N/A' };
+    if (hasReport) {
+      parsed = parseAiReport(r.ai_report);
+    }
+
+    container.innerHTML = `
+      <div class="trow" style="${hasReport ? 'cursor: pointer;' : ''}" ${hasReport ? `onclick="toggleReport(${i})"` : ''}>
+        <div class="trow-left">
+          <span class="trow-index">${zeroPaddedIndex}</span>
+          <span class="trow-icon">${mediaIcon}</span>
+        </div>
+        <div class="trow-meta">
+          <div class="trow-filename">${r.filename}</div>
+          <div class="trow-timestamp">${r.timestamp}</div>
+        </div>
+        <div class="trow-badge-wrap">
+          <span class="trow-badge" style="background: ${color}1a; border: 1px solid ${color}33; color: ${color};">${displayName}</span>
+        </div>
+        <div class="trow-confidence">
+          <span style="color: ${color}; font-weight: 600;">${r.confidence}% confidence</span>
+        </div>
+        ${hasReport ? `
+          <div class="trow-action">
+            <button id="toggle-btn-${i}" class="trow-toggle-btn" onclick="event.stopPropagation(); toggleReport(${i});">▼ Show Insights</button>
+          </div>
+        ` : ''}
+      </div>
+      ${hasReport ? `
+        <div id="report-${i}" class="report-drawer" style="display: none;">
+          <div class="synthesis-header">
+            <div class="synthesis-ico">
+              <svg viewBox="0 0 24 24" width="16" height="16" stroke="var(--acc)" fill="none" stroke-width="2"><polygon points="12 2 2 22 22 22 12 2"/></svg>
+            </div>
+            <div class="synthesis-title-row">
+              <div class="synthesis-title">AI Behavioral Analysis</div>
+              <div class="synthesis-sub">Decoded insights powered by MeowMood AI</div>
+            </div>
+          </div>
+          <div class="synthesis-pods">
+            <!-- Pod 1: What it means -->
+            <div class="pod">
+              <div class="pod-hdr">
+                <span class="pod-ico">
+                  <svg viewBox="0 0 24 24" width="12" height="12" stroke="currentColor" fill="none" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                </span>
+                <span class="pod-label">What it means</span>
+              </div>
+              <div id="eai-means-${i}" class="pod-text">${parsed.means || 'N/A'}</div>
+            </div>
+
+            <!-- Pod 2: Why it's happening -->
+            <div class="pod">
+              <div class="pod-hdr">
+                <span class="pod-ico">
+                  <svg viewBox="0 0 24 24" width="12" height="12" stroke="currentColor" fill="none" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                </span>
+                <span class="pod-label">Why it's happening</span>
+              </div>
+              <div id="eai-why-${i}" class="pod-text">${parsed.why || 'N/A'}</div>
+            </div>
+
+            <!-- Pod 3: What to do -->
+            <div class="pod">
+              <div class="pod-hdr">
+                <span class="pod-ico">
+                  <svg viewBox="0 0 24 24" width="12" height="12" stroke="currentColor" fill="none" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                </span>
+                <span class="pod-label">What to do</span>
+              </div>
+              <div id="eai-todo-${i}" class="pod-text">${parsed.todo || 'N/A'}</div>
+            </div>
+          </div>
+        </div>
+      ` : ''}
     `;
-    tbody.appendChild(tr);
+    tbody.appendChild(container);
   });
 }
 

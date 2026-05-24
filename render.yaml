@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: meowmood
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: HF_REPO_ID
+        sync: false
+        description: "The Hugging Face repository ID (e.g., username/repo-name) containing the model weights."
+      - key: LLM_API_KEY
+        sync: false
+        description: "Your Groq API key for LLM-powered emotion analysis and the chat assistant."
+      - key: HF_TOKEN
+        sync: false
+        description: "Optional Hugging Face write/read token (only required if downloading from a private repository)."

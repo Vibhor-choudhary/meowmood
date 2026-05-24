@@ -1,6 +1,53 @@
 import os
 from pathlib import Path
 from collections import Counter
+from dotenv import load_dotenv
+
+# Load environment variables from .env file
+load_dotenv()
+
+# Check and download model files if missing
+def check_and_download_models():
+    base_dir = Path(__file__).resolve().parent
+    model_dir = base_dir / "backend" / "trained_modelimages"
+    
+    model_files = {
+        "image_model/model.pth": model_dir / "image_model" / "model.pth",
+        "audio_model/audio_classifier.pkl": model_dir / "audio_model" / "audio_classifier.pkl",
+        "audio_model/scaler.pkl": model_dir / "audio_model" / "scaler.pkl",
+        "audio_model/label_encoder.pkl": model_dir / "audio_model" / "label_encoder.pkl",
+    }
+    
+    missing = [repo_path for repo_path, local_path in model_files.items() if not local_path.exists()]
+    
+    if missing:
+        print(f"[~] Missing model files locally: {missing}")
+        repo_id = os.getenv("HF_REPO_ID")
+        if not repo_id:
+            print("WARNING: HF_REPO_ID is not configured in the environment variables. Startup model download skipped.")
+            return
+            
+        print(f"[~] Downloading missing models from Hugging Face Repository: {repo_id}")
+        hf_token = os.getenv("HF_TOKEN") or os.getenv("HUGGING_FACE_HUB_TOKEN")
+        
+        try:
+            from huggingface_hub import hf_hub_download
+            for repo_path in missing:
+                local_path = model_files[repo_path]
+                print(f" -> Downloading '{repo_path}'...")
+                hf_hub_download(
+                    repo_id=repo_id,
+                    filename=repo_path,
+                    token=hf_token,
+                    local_dir=str(model_dir),
+                    local_dir_use_symlinks=False
+                )
+                print(f"    [+] Saved '{repo_path}' to {local_path}")
+            print("[+] All missing model files downloaded successfully.")
+        except Exception as e:
+            print(f"[-] Failed to download model files: {e}")
+
+check_and_download_models()
 
 from flask import (
     Flask,
@@ -27,6 +74,10 @@ from backend.inference.predictor import (
     predict_image_from_path,
     predict_audio_from_path,
 )
+from backend.genai.llm_advisor import generate_emotion_report
+from backend.genai.trend_analyzer import analyze_trends
+from backend.genai.chat_assistant import chat_with_context
+
 
 # ==========================================
 # APP CONFIGURATION
@@ -263,12 +314,19 @@ def dashboard():
                 )
                 confidence_value = confidence
 
+                ai_report = None
+                try:
+                    ai_report = generate_emotion_report(emotion, confidence, file_type)
+                except Exception as e:
+                    app.logger.warning(f"LLM advisor failed to generate report (degrading gracefully): {e}")
+
                 pred_entry = Prediction(
                     user_id=current_user.id,
                     file_type=file_type,
                     filename=filename,
                     prediction_result=emotion,
                     confidence=confidence,
+                    ai_report=ai_report,
                 )
                 db.session.add(pred_entry)
                 db.session.commit()
@@ -455,7 +513,8 @@ def api_history():
         'file_type': p.file_type,
         'filename': p.filename,
         'emotion': p.prediction_result,
-        'confidence': round(p.confidence * 100) if p.confidence else None
+        'confidence': round(p.confidence * 100) if p.confidence else None,
+        'ai_report': p.ai_report
     } for p in preds])
 
 
@@ -492,25 +551,65 @@ def api_predict():
 
         emotion = emotion.strip().capitalize()
 
+        ai_report = None
+        try:
+            ai_report = generate_emotion_report(emotion, confidence, file_type)
+        except Exception as e:
+            app.logger.warning(f"LLM advisor failed to generate report (degrading gracefully): {e}")
+
         pred = Prediction(
             user_id=current_user.id,
             file_type=file_type,
             filename=filename,
             prediction_result=emotion,
-            confidence=confidence
+            confidence=confidence,
+            ai_report=ai_report
         )
         db.session.add(pred)
         db.session.commit()
 
-        return jsonify({
+        resp_data = {
             'success': True,
             'emotion': emotion,
             'confidence': round(confidence * 100) if confidence else None,
-            'filename': filename
-        })
+            'filename': filename,
+            'file_type': file_type,
+            'timestamp': pred.timestamp.strftime('%d %b, %H:%M')
+        }
+        if ai_report:
+            resp_data['ai_report'] = ai_report
+
+        return jsonify(resp_data)
 
     except Exception as e:
         return jsonify({'error': str(e)}), 500
+
+
+@app.route('/api/trends', methods=['GET'])
+@login_required
+def api_trends():
+    try:
+        trends = analyze_trends(current_user.id)
+        return jsonify(trends)
+    except Exception as e:
+        app.logger.error(f"Error in api_trends route: {e}")
+        return jsonify({'error': str(e)}), 500
+
+
+@app.route('/api/chat', methods=['POST'])
+@login_required
+def api_chat():
+    try:
+        data = request.get_json() or {}
+        messages = data.get('messages', [])
+        if not messages:
+            return jsonify({'reply': "Please send a message to start the conversation."})
+        
+        reply = chat_with_context(current_user.id, messages)
+        return jsonify({'reply': reply})
+    except Exception as e:
+        app.logger.error(f"Error in api_chat route: {e}")
+        return jsonify({'reply': "Assistant unavailable right now."})
 
 
 @app.route('/api/update_profile', methods=['POST'])
@@ -577,8 +676,9 @@ def serve_frontend_file(filename):
 # ==========================================
 
 if __name__ == "__main__":
+    port = int(os.getenv("PORT", 7860))
     print("=" * 60)
     print("  🐱 MewConnect - Cat Emotion Recognition System")
-    print("  🌐 Starting at http://0.0.0.0:5001")
+    print(f"  🌐 Starting at http://0.0.0.0:{port}")
     print("=" * 60)
-    app.run(host='0.0.0.0', port=7860)
+    app.run(host='0.0.0.0', port=port)
