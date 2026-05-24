@@ -105,6 +105,7 @@ if os.getenv("SPACE_ID"):
 
 # Database (SQLite)
 DB_PATH = BASE_DIR / "database" / "cat_emotion.db"
+DB_PATH.parent.mkdir(exist_ok=True)
 app.config["SQLALCHEMY_DATABASE_URI"] = f"sqlite:///{DB_PATH}"
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
