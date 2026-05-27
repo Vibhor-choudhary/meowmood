@@ -1,36 +1,22 @@
-<div align="center">
-
 # 🐱 MeowMood
+> Because your cat is trying to tell you something.
 
-### *Because your cat is trying to tell you something.*
+[![Python](https://img.shields.io/badge/Python-3.12+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://python.org)
+[![Flask](https://img.shields.io/badge/Flask-2.x-000000?style=for-the-badge&logo=flask&logoColor=white)](https://flask.palletsprojects.com)
+[![PyTorch](https://img.shields.io/badge/PyTorch-ResNet18-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white)](https://pytorch.org)
+[![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-RandomForest-F7931E?style=for-the-badge&logo=scikit-learn&logoColor=white)](https://scikit-learn.org)
+[![Groq Cloud](https://img.shields.io/badge/Groq-Llama_3.1-f3a536?style=for-the-badge)](https://groq.com)
+[![Hugging Face Spaces](https://img.shields.io/badge/🤗%20Live%20Demo-MewMood-FF9D00?style=for-the-badge)](https://vibhor-choudhary95-mewmood.hf.space)
 
-**An AI-powered cat emotion recognition system that decodes both facial expressions and vocalizations — bridging the communication gap between cats and their humans. Featuring an advanced LLM Advisor, Trend Analysis, and an interactive Chat Assistant.**
-
-<br>
-
-[![Live Demo](https://img.shields.io/badge/🤗%20Live%20Demo-MewMood-FF9D00?style=for-the-badge)](https://vibhor-choudhary95-mewmood.hf.space)
-[![Hugging Face](https://img.shields.io/badge/Hugging%20Face-Spaces-FFD21E?style=for-the-badge&logo=huggingface&logoColor=black)](https://huggingface.co/spaces/vibhor-choudhary95/MewMood)
-
-<br>
-
-![Python](https://img.shields.io/badge/Python-3.12+-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![Flask](https://img.shields.io/badge/Flask-2.x-000000?style=for-the-badge&logo=flask&logoColor=white)
-![PyTorch](https://img.shields.io/badge/PyTorch-ResNet18-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white)
-![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-RandomForest-F7931E?style=for-the-badge&logo=scikit-learn&logoColor=white)
-![SQLite](https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white)
-![Groq Cloud](https://img.shields.io/badge/Groq-Llama_3.1-f3a536?style=for-the-badge)
-![Docker](https://img.shields.io/badge/Docker-Deployed-2496ED?style=for-the-badge&logo=docker&logoColor=white)
-
-</div>
+An AI-powered cat emotion recognition system that decodes both facial expressions and vocalizations — bridging the communication gap between cats and their humans. Built with a multimodal ML pipeline, a Groq-powered LLM advisory layer, and a premium glassmorphism web interface.
 
 ---
 
 ## 🌐 Live Demo
 
-> **Try it right now — no installation needed:**
-> ### 👉 [vibhor-choudhary95-mewmood.hf.space](https://vibhor-choudhary95-mewmood.hf.space)
-
-> ⚠️ The Space may take **1–2 minutes to wake up** if it hasn't been visited recently (free tier sleep). Just wait and refresh — it'll boot up fully.
+> 👉 https://vibhor-choudhary95-mewmood.hf.space
+> 
+> ⏱️ The Space may take 1–2 minutes to wake up on first visit (free tier cold start). Refresh once if it doesn't load immediately.
 
 ---
 
@@ -51,6 +37,7 @@ Upload a photo or sound clip of your cat, and MeowMood returns a data-driven pre
 - 💬 **Interactive Chat Drawer** — Chat with a Cat Behaviorist Assistant powered by `llama-3.1-8b-instant` that references the cat's recent prediction history for hyper-personalized context.
 - 🔐 **Secure Authentication** — User registration with email validation, bcrypt password hashing, and session management.
 - 💻 **Premium Glassmorphism UI** — A modern, fully responsive dashboard built with clean HTML5/CSS3 containing custom animations, loading skeletons, and interactive charts.
+- 🧪 **Automated E2E Integration Suite** — Includes fully automated Python smoke testing checking Flask session states, mock image predictions, audio predictions, stats, trends, and chatbot execution.
 
 ---
 
@@ -88,16 +75,16 @@ MeowMood/
 ├── app.py                              # Central Flask application server & API routes
 ├── setup.py                            # One-click environment setup script
 ├── requirements.txt                    # Python dependencies
-├── Procfile                            # Web process runner configuration
-├── render.yaml                         # Infrastructure-as-code deployment descriptor
-├── .env.example                        # Example environment variables reference
+├── README.md                           # Main documentation
+├── .env.example                        # Configuration template for secrets
+├── .gitignore                          # Exclusions configuration
 │
-├── backend/
+├── backend/                             # Core pipeline & inference engines
 │   ├── inference/
-│   │   └── predictor.py               # Inference pipelines for ResNet18 and Random Forest
+│   │   └── predictor.py                # PyTorch & RandomForest inference implementations
 │   ├── genai/
-│   │   ├── llm_client.py              # Low-level Groq API wrapper with error resilience
-│   │   ├── llm_advisor.py             # Prompt builder for emotion analysis reports
+│   │   ├── llm_client.py              # API client wrapper for Groq Cloud
+│   │   ├── llm_advisor.py             # Feline behavior advisory generator
 │   │   ├── trend_analyzer.py          # Weekly count aggregator & anomaly detector
 │   │   └── chat_assistant.py          # System prompt constructor for history-aware chat
 │   ├── brain/
@@ -133,7 +120,7 @@ MeowMood/
 
 ---
 
-## 🚀 Local Installation & Setup
+## 🚀 Local Setup
 
 Follow these steps to run the application locally on your machine.
 
@@ -195,7 +182,7 @@ Open your browser at **`http://localhost:7860`** (or the port indicated in termi
 
 ---
 
-## 📡 API Endpoint Reference
+## 📡 API Reference
 
 All API routes require user authentication via session cookie (except `/api/register` and `/api/login`).
 
@@ -214,7 +201,7 @@ All API routes require user authentication via session cookie (except `/api/regi
 
 ---
 
-## 🧪 Automated End-to-End Smoke Tests
+## 🧪 End-to-End Tests
 
 To confirm that the database, ML models, and LLM routes are behaving exactly as expected, a complete integration test script is provided in the codebase.
 
@@ -232,7 +219,7 @@ To execute:
 
 ---
 
-## 💾 Uploading Models to Hugging Face Hub
+## 💾 Model Weights on Hugging Face Hub
 
 If you train a new model or wish to back up local weights to Hugging Face Hub:
 
@@ -245,30 +232,35 @@ If you train a new model or wish to back up local weights to Hugging Face Hub:
 
 ---
 
-## ☁️ Production Deployment (Render)
+## ☁️ Deployment
 
-Deploying the Flask application to [Render](https://render.com) is automated via the `render.yaml` configuration.
+### Deploying to Hugging Face Spaces
 
-### Deployment Steps
-1. Push your code repository to GitHub.
-2. Create a new account at [Render](https://render.com) and link your GitHub profile.
-3. Select **Blueprint** in the Render dashboard and import your repository.
-4. Render will parse the `render.yaml` file, provisioning:
-   - A Python Web Service.
-   - The build step (`pip install -r requirements.txt`).
-   - The runner command (`gunicorn app:app`).
-5. Set the required **Environment Variables** in the Blueprint prompt:
-   - `HF_REPO_ID` : Your Hugging Face model repository.
-   - `LLM_API_KEY` : Your Groq API key.
-   - `SECRET_KEY` : Secure session key.
-6. Trigger the build. The server will download model weights from Hugging Face Hub and boot.
+MeowMood runs natively on Hugging Face Spaces using Docker.
+
+To push updates to the live Space:
+
+```bash
+# Add the Space as a git remote (first time only)
+git remote add space https://huggingface.co/spaces/vibhor-choudhary95/MewMood
+
+# Push your latest changes
+git push space main
+```
+
+Set the following Environment Variables in your Space settings:
+- `SECRET_KEY` — secure random session key
+- `LLM_API_KEY` — Groq API key from console.groq.com
+- `HF_REPO_ID` — Hugging Face model repo ID
+- `HF_TOKEN` — HF read token (if model repo is private)
+
+The Space will auto-rebuild on every push.
 
 ---
 
-<div align="center">
+## 🐾
 
-*Made for cat lovers, by cat lovers.*
+> Made for cat lovers, by cat lovers.  
+> *MeowMood — because every meow means something.*
 
-**🐾 MeowMood — because every meow means something.**
-
-</div>
+---
