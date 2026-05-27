@@ -126,6 +126,13 @@ login_manager.login_view = "login"
 login_manager.login_message_category = "info"
 
 
+@login_manager.unauthorized_handler
+def unauthorized():
+    if request.path.startswith('/api/'):
+        return jsonify({'error': 'Unauthorized'}), 401
+    return redirect(url_for('login'))
+
+
 @login_manager.user_loader
 def load_user(user_id):
     return db.session.get(User, int(user_id))
@@ -183,6 +190,16 @@ def landing():
 def ppt():
     ppt_dir = BASE_DIR / "ppt_like_work"
     return send_from_directory(str(ppt_dir), "index.html")
+
+
+@app.route("/about")
+def about():
+    return redirect(url_for("landing") + "#about")
+
+
+@app.route("/features")
+def features():
+    return redirect(url_for("landing") + "#features")
 
 
 # ==========================================
@@ -663,7 +680,8 @@ def serve_media(filename):
 
 FLASK_ROUTES = {
     "login", "register", "logout", "dashboard", 
-    "profile", "update_profile", "metrics", "history", "ppt"
+    "profile", "update_profile", "metrics", "history", "ppt",
+    "about", "features"
 }
 
 @app.route("/<path:filename>")

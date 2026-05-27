@@ -737,6 +737,19 @@ button {
     grid-column: span 1;
   }
 }
+
+/* SKELETON LOADING */
+.skeleton-block {
+  background: rgba(255, 248, 235, 0.02);
+  border: 1px solid rgba(255, 248, 235, 0.04);
+  border-radius: 8px;
+  animation: pulse 1.5s infinite;
+}
+@keyframes pulse {
+  0% { opacity: 0.6; }
+  50% { opacity: 0.3; }
+  100% { opacity: 0.6; }
+}
 </style>
 </head>
 <body>
@@ -820,7 +833,17 @@ button {
       <div class="profile-col-center">
         <div class="card config-card">
           <div class="sec-lbl">Account Configuration</div>
-          <div class="form-grid">
+          <!-- Loading Skeleton -->
+          <div id="profile-skeleton" style="display: flex; flex-direction: column; gap: 16px;">
+            <div class="skeleton-block" style="height: 14px; width: 80px;"></div>
+            <div class="skeleton-block" style="height: 38px; width: 100%;"></div>
+            <div class="skeleton-block" style="height: 14px; width: 80px;"></div>
+            <div class="skeleton-block" style="height: 38px; width: 100%;"></div>
+            <div class="skeleton-block" style="height: 14px; width: 80px;"></div>
+            <div class="skeleton-block" style="height: 38px; width: 100%;"></div>
+            <div class="skeleton-block" style="height: 40px; width: 100%; margin-top: 4px;"></div>
+          </div>
+          <div class="form-grid" id="profile-form" style="display: none;">
             <div class="field-group">
               <label class="field-lbl">Display Name</label>
               <input class="field-input" type="text" placeholder="Julian Drax">
@@ -892,6 +915,12 @@ async function init() {
     if (uRes.status === 401) { window.location.href = './login.html'; return; }
     const user = await uRes.json();
     
+    // Hide skeleton and show form
+    const sk = document.getElementById('profile-skeleton');
+    const fm = document.getElementById('profile-form');
+    if (sk) sk.style.display = 'none';
+    if (fm) fm.style.display = 'grid';
+    
     // Fix 4a & 4b: Sync display locations
     const initials = user.name.split(' ').map(n=>n[0]).join('').toUpperCase();
     document.querySelectorAll('.ua, .big-avatar').forEach(el=>el.textContent=initials);
@@ -952,7 +981,11 @@ async function init() {
       });
     }
 
-  } catch (err) { console.error(err); }
+  } catch (err) {
+    console.error(err);
+    const sk = document.getElementById('profile-skeleton');
+    if (sk) sk.style.display = 'none';
+  }
 }
 
 // Fix 4e: Save changes
